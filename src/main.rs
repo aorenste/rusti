@@ -29,7 +29,9 @@ fn main() -> Result<()> {
                 e
             )
         })?;
-        interp.load(file).map_err(|e| with_path(path, e))?;
+        interp
+            .load_with_path(file, Some(path))
+            .map_err(|e| with_path(path, e))?;
     }
     let stdout = io::stdout();
     let mut handle = stdout.lock();
